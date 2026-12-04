@@ -1,0 +1,94 @@
+/* O "Ver onde achar" (VerOndeAchar.tsx), na linha do rótulo do campo da chave: texto sublinhado,
+   sem pílula, como o "Ver onde clicar" do limite da Meta. A caixa tem a altura da linha do rótulo
+   (os campos lado a lado continuam alinhados); a área de toque cresce por fora, pelo ::before. */
+
+.link {
+  position: relative;
+  display: inline-flex;
+  /* centrado na linha do rótulo (o topo do Campo alinha pela base): pela base, o ícone empurrava a
+     linha 4 px para baixo, e a caixa ao lado, na grade de 2 colunas, ficava desalinhada */
+  align-self: center;
+  align-items: center;
+  gap: var(--via-space-1_5);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sb-azul-texto);
+  font: inherit;
+  font-size: var(--sb-fs-apoio);
+  font-weight: var(--sb-peso-medio);
+  line-height: var(--sb-lh-ui);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* o alvo de toque: 32 px de altura e um respiro dos lados, sem mexer na linha */
+.link::before {
+  content: "";
+  position: absolute;
+  inset: calc((var(--sb-esp-8) - 100%) / -2) calc(-1 * var(--via-space-1_5));
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+.link:active {
+  opacity: 0.7;
+}
+
+.link:focus-visible {
+  border-radius: var(--via-radius-xs);
+  outline: var(--via-focus-width) solid transparent;
+  outline-offset: var(--via-focus-offset);
+  box-shadow: var(--sb-anel);
+}
+
+/* o triângulo do play tem ar à esquerda no desenho: compensa, para alinhar com a margem do texto */
+.play {
+  flex: none;
+  width: var(--sb-esp-4);
+  height: var(--sb-esp-4);
+  margin-left: calc(-1 * var(--via-space-0_5));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--app-motion-state) var(--via-ease-out);
+}
+
+.link:hover .play {
+  transform: translateX(var(--via-space-0_5));
+}
+
+/* em linha própria, num bloco em coluna (o webhook, a recomendação da Evolution): o link fica na
+   margem do texto, sem o centro do align-self, e mantém o alvo de toque pelo ::before */
+.linhaPropria {
+  display: flex;
+}
+
+/* o resto do nome, só para o leitor de tela */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .link:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play {
+    transition: none;
+  }
+}

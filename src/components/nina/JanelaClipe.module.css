@@ -1,0 +1,232 @@
+/* A janela do clipe (JanelaClipe.tsx): o vídeo grande, por cima da tela. Veio do bloco do limite da
+   Meta (LimiteMeta.module.css), com o mesmo desenho, para servir também ao "Ver onde achar" das chaves.
+   As medidas são os tokens da VIA com os mesmos valores de antes (a tela das Ligações não muda). */
+
+.janelaVeu {
+  animation: veu-entra var(--app-motion-touch) var(--via-ease-out) both;
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--via-z-modal) + 1);
+  display: grid;
+  place-items: center;
+  padding: var(--sb-esp-6);
+  background: var(--sb-veu);
+  -webkit-backdrop-filter: var(--via-scrim-blur);
+  backdrop-filter: var(--via-scrim-blur);
+}
+
+.janela {
+  animation: janela-entra var(--app-motion-reveal) var(--sb-ease-assentar) both;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-3);
+  width: min(1100px, 100%);
+  max-height: 100%;
+  /* os passos em texto, abertos numa tela baixa, rolam dentro da janela */
+  overflow-y: auto;
+  padding: var(--sb-esp-4);
+  border-radius: var(--sb-r-card);
+  background: var(--via-material-thick-fill);
+  -webkit-backdrop-filter: var(--via-material-thick-blur);
+  backdrop-filter: var(--via-material-thick-blur);
+  box-shadow: var(--sb-sombra-flutuante);
+}
+
+.janelaCab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sb-esp-3);
+}
+
+.janelaTitulo {
+  margin: 0;
+  color: var(--sb-tinta);
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-forte);
+}
+
+.janelaFechar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--sb-esp-10);
+  height: var(--sb-esp-10);
+  border: 0;
+  border-radius: 50%;
+  background: var(--via-navy-06);
+  color: var(--sb-tinta);
+  cursor: pointer;
+}
+
+.janelaFechar:hover {
+  background: var(--via-navy-10);
+}
+
+.janelaFechar:focus-visible {
+  outline: var(--via-focus-width) solid transparent;
+  outline-offset: var(--via-focus-offset);
+  box-shadow: var(--sb-anel);
+}
+
+/* o x do fechar, no traço dos ícones pequenos da Configuração (cfIc + cfIcP) */
+.ic {
+  flex: none;
+  width: var(--sb-esp-4);
+  height: var(--sb-esp-4);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* a altura que sobra para o vídeo: a tela menos o cabeçalho (40), o vão (12), o recheio da janela
+   (2 × 16), o do véu (2 × 24) e um respiro (8) */
+.janelaVideo {
+  --janela-resto: calc(
+    var(--sb-esp-10) + var(--sb-esp-3) + 2 * var(--sb-esp-4) + 2 * var(--sb-esp-6) + var(--sb-esp-2)
+  );
+
+  display: block;
+  width: 100%;
+  max-height: calc(100vh - var(--janela-resto));
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--sb-linha);
+  border-radius: var(--sb-r-mini);
+  background: var(--sb-canvas);
+  object-fit: contain;
+}
+
+/* com os passos em texto embaixo, o vídeo cede a linha deles (o resumo e o vão) */
+.janela:has(.passos) .janelaVideo {
+  max-height: calc(100vh - var(--janela-resto) - var(--sb-esp-10));
+}
+
+/* o vídeo que não carregou: o aviso, em texto (o ícone não faz falta: a frase diz) */
+.falhou {
+  margin: 0;
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-apoio);
+}
+
+/* "Ler os passos em texto": uma linha que abre, como a dica do limite da Meta */
+.passos {
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-apoio);
+}
+
+.passos > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sb-esp-2);
+  min-height: var(--sb-esp-8);
+  color: var(--sb-tinta-2);
+  font-weight: var(--sb-peso-medio);
+  list-style: none;
+  cursor: pointer;
+}
+
+.passos > summary::-webkit-details-marker {
+  display: none;
+}
+
+.passos > summary:hover {
+  color: var(--sb-tinta);
+}
+
+.passos > summary:focus-visible {
+  border-radius: var(--via-radius-xs);
+  outline: var(--via-focus-width) solid transparent;
+  outline-offset: var(--via-focus-offset);
+  box-shadow: var(--sb-anel);
+}
+
+.passosSeta {
+  flex: none;
+  width: var(--sb-esp-4);
+  height: var(--sb-esp-4);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--app-motion-touch) var(--via-ease-out);
+}
+
+.passos[open] .passosSeta {
+  transform: rotate(90deg);
+}
+
+.passosTexto {
+  margin: var(--sb-esp-1) 0 0;
+  padding-left: var(--sb-esp-6);
+  color: var(--sb-tinta);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* no celular, o vídeo ganha a largura toda */
+@media (max-width: 640px) {
+  .janelaVeu {
+    padding: var(--sb-esp-2);
+  }
+
+  .janela {
+    padding: var(--via-space-2_5);
+    gap: var(--sb-esp-2);
+  }
+}
+
+/* alto contraste: o contorno do foco aparece no lugar da sombra */
+@media (forced-colors: active) {
+  .janelaFechar:focus-visible,
+  .passos > summary:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* o véu aparece e a janela sobe e cresce; na saída, o contrário, mais rápido */
+.janelaVeu[data-saindo] {
+  animation: veu-sai var(--via-dur-quick) var(--via-ease) both;
+}
+
+.janelaVeu[data-saindo] .janela {
+  animation: janela-sai var(--via-dur-quick) var(--via-ease) both;
+}
+
+@keyframes veu-entra {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes veu-sai {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes janela-entra {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+}
+
+@keyframes janela-sai {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+/* movimento reduzido: a janela aparece e some sem animar */
+@media (prefers-reduced-motion: reduce) {
+  .janelaVeu,
+  .janela,
+  .passosSeta {
+    animation: none !important;
+    transition: none !important;
+  }
+}

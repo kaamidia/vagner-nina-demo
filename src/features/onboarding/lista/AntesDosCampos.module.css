@@ -1,0 +1,105 @@
+/* O que vem antes dos campos no formulário do gateway (AntesDosCampos.tsx): a recomendação da
+   Cloudfy na Evolution, dentro do aviso de informação da lista (a frase com o link do site e, embaixo,
+   o "Ver como contratar na Cloudfy", o VerOndeAchar em linha própria, que não deixa nada sem o clipe
+   no catálogo), e a pergunta com os clipes (a da Meta, "Ainda não tem o app? ▶ Ver como criar", e a da Zernio, com
+   um link por caminho). */
+
+.texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-1);
+  min-width: 0;
+}
+
+.texto p {
+  margin: 0;
+}
+
+/* o link no meio da frase: sublinhado, como o "Ver onde achar" */
+.link {
+  color: var(--sb-azul-texto);
+  font-weight: var(--sb-peso-medio);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+.link:focus-visible {
+  border-radius: var(--via-radius-xs);
+  outline: var(--via-focus-width) solid transparent;
+  outline-offset: var(--via-focus-offset);
+  box-shadow: var(--sb-anel);
+}
+
+/* o ícone de "abre em outra aba", na altura do texto e na cor do link (o `.avisoInfo .ic` da lista
+   pinta os ícones do aviso de tinta: aqui vence pela especificidade, em qualquer ordem do CSS). O
+   reset do Tailwind deixa todo svg em bloco: aqui ele volta para a linha, junto do nome */
+.link .externo.externo {
+  display: inline-block;
+  width: 0.875em;
+  height: 0.875em;
+  margin: 0 0 0 var(--via-space-0_5);
+  color: inherit;
+  vertical-align: -0.0625em;
+}
+
+/* a pergunta da Meta: uma linha de apoio, sem caixa, com o link logo depois, os dois no mesmo centro
+   (o link é inline-flex, com o ícone: na linha do texto, ficava meio ponto acima) */
+.preparo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--sb-esp-2);
+  margin: 0;
+  font-size: var(--sb-fs-apoio);
+  line-height: var(--sb-lh-ui);
+  color: var(--sb-tinta-2);
+  text-wrap: pretty;
+}
+
+/* os links da pergunta, juntos (o espaço do texto não ocupa lugar: quem separa é o vão do flex) */
+.opcoes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--sb-esp-3);
+  /* quando os links quebram de linha (celular estreito), o alvo de toque de cada um (32 px, o
+     ::before do VerOndeAchar, que cresce por fora da linha) não pode invadir o da linha de cima:
+     o vão entre as linhas é o que falta da linha (1lh) até os 32 px. Na coluna, o alvo cresce
+     var(--via-space-1_5) de cada lado, e o vão de var(--sb-esp-3) já basta */
+  row-gap: max(var(--sb-esp-1), calc(var(--sb-esp-8) - 1lh));
+}
+
+.opcao {
+  display: inline-flex;
+}
+
+/* com vários links (a Zernio), a pergunta numa linha e os links juntos na de baixo */
+.varios {
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: var(--sb-esp-1);
+}
+
+/* a frase do provedor dentro da caixa, só onde o cabeçalho do painel a esconde (o mesmo corte do
+   `.painelCab .linhaFrase` da lista, max-width 599px) */
+.estreito {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .estreito {
+    display: block;
+  }
+}
+
+@media (forced-colors: active) {
+  .link:focus-visible {
+    outline-color: Highlight;
+  }
+}

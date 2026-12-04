@@ -1,0 +1,103 @@
+/* O cartão do modo teste (spec, seção 5): a lista e o campo de incluir. O resto
+   (o cartão, o cabeçalho, o interruptor, o apoio) vem do Configuracao.module.css. */
+.lista {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--sb-linha);
+  border-radius: var(--sb-r-item);
+}
+
+.linha {
+  display: flex;
+  align-items: center;
+  gap: var(--sb-esp-3);
+  min-height: 52px;
+  padding: var(--sb-esp-2) var(--sb-esp-3);
+}
+
+.linha + .linha {
+  border-top: 1px solid var(--sb-linha);
+}
+
+.linhaTexto {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.numero {
+  overflow: hidden;
+  color: var(--sb-tinta);
+  font-family: var(--sb-fonte-mono);
+  font-size: var(--sb-fs-corpo);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nome {
+  overflow: hidden;
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-apoio);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vazia {
+  margin: 0;
+  padding: var(--sb-esp-3);
+  border: 1px dashed var(--sb-linha-forte);
+  border-radius: var(--sb-r-item);
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-apoio);
+}
+
+/* Rótulo, caixa e dica de cada campo em linhas comuns (subgrid): a dica do WhatsApp fica embaixo da
+   caixa dele sem empurrar o Nome para baixo, e o Incluir fica no meio da linha das caixas. O vão entre
+   as linhas é o mesmo do Campo (esp-2). */
+.incluir {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: var(--sb-esp-2) var(--sb-esp-3);
+  align-items: start;
+}
+
+.incluir > [data-campo] {
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+}
+
+/* linha e coluna explícitas: só com a linha, o grid põe o botão antes dos campos, na 1ª coluna */
+.incluir > button {
+  grid-row: 2;
+  grid-column: 3;
+  align-self: center;
+}
+
+.conta {
+  color: var(--sb-tinta-2);
+  font-size: var(--sb-fs-apoio);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767px) {
+  .incluir {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sb-esp-3);
+  }
+
+  /* uma coluna: cada campo volta a ser um bloco, e o Incluir vem embaixo */
+  .incluir > [data-campo] {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+
+  .incluir > button {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}

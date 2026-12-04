@@ -1,0 +1,58 @@
+/* O checkbox com as classes via-checkbox da nina-nova-via (a escolha do número da Zernio, em
+   onboarding/lista/EscolhaConta.tsx), no visual do Subido: o design system da VIA não vem para cá. */
+.via-checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--sb-tinta);
+  font-size: var(--sb-fs-corpo);
+  cursor: pointer;
+}
+
+.via-checkbox__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.via-checkbox__box {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--sb-linha);
+  border-radius: 5px;
+  background: var(--sb-branco);
+  color: transparent;
+  transition:
+    background-color var(--app-t-state),
+    border-color var(--app-t-state),
+    color var(--app-t-state);
+}
+
+.via-checkbox__input:checked + .via-checkbox__box {
+  border-color: var(--sb-azul);
+  background: var(--sb-azul);
+  color: var(--sb-branco);
+}
+
+.via-checkbox__input:focus-visible + .via-checkbox__box {
+  box-shadow: var(--sb-anel);
+}
+
+.via-checkbox__input:disabled + .via-checkbox__box {
+  opacity: 0.5;
+}
+
+.via-checkbox__copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.via-checkbox__label {
+  font-weight: var(--sb-peso-forte);
+}

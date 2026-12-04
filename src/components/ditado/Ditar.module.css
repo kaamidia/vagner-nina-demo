@@ -1,0 +1,171 @@
+/* O ditado nos campos de texto: o botão Ditar (o discreto com a palavra, ou o redondo das caixas de
+   mandar), a faixa do estado e a região do leitor de tela. Sem coral: ditar não é erro, e não se
+   confunde com o vermelho da gravação de áudio do Chat. */
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- o redondo, ao lado do enviar (o microfone da conversa do onboarding) ---------- */
+
+.icone {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--sb-controle);
+  height: var(--sb-controle);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sb-tinta-2);
+  cursor: pointer;
+  transition:
+    background-color var(--via-dur-quick) var(--via-ease-snap),
+    color var(--via-dur-quick) var(--via-ease-snap);
+}
+
+.icone:hover:not([aria-disabled="true"]) {
+  background: var(--via-navy-06);
+  color: var(--sb-tinta);
+}
+
+.icone:focus-visible {
+  outline: none;
+  box-shadow: var(--sb-anel);
+}
+
+/* gravando: navy cheio, com o quadrado de parar e um anel que pulsa */
+.icone[aria-pressed="true"],
+.icone[aria-pressed="true"]:hover:not([aria-disabled="true"]) {
+  background: var(--sb-navy);
+  color: var(--sb-tinta-inversa);
+  animation: ditado-pulso 1.6s var(--via-ease-out) infinite;
+}
+
+.icone[aria-pressed="true"]:hover:not([aria-disabled="true"]) {
+  background: var(--sb-navy-2);
+}
+
+/* a pulsação anima a sombra e esconderia o anel de foco */
+.icone[aria-pressed="true"]:focus-visible {
+  animation: none;
+  box-shadow: var(--sb-anel);
+}
+
+/* ---------- o discreto com a palavra (o Botao compacto da VIA) ---------- */
+
+/* gravando: o tom do ativo, como a alternância ligada do BotaoIcone (a classe dobrada vence a da VIA) */
+.texto.texto[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--via-navy-10);
+  color: var(--via-text-primary);
+}
+
+.icone[aria-busy="true"],
+.texto.texto[aria-busy="true"] {
+  cursor: progress;
+}
+
+/* campo desligado: apagado, sem sumir do lugar */
+.icone[aria-disabled="true"]:not([aria-busy="true"]),
+.texto.texto[aria-disabled="true"]:not([aria-busy="true"]) {
+  color: var(--sb-tinta-3);
+  cursor: not-allowed;
+}
+
+.texto.texto[aria-disabled="true"]:not([aria-busy="true"]):hover {
+  background: transparent;
+}
+
+@keyframes ditado-pulso {
+  0% {
+    box-shadow: 0 0 0 0 var(--via-navy-10);
+  }
+  70% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* ---------- a faixa: o ponto e o tempo (ou o giro), a dica e o Cancelar ---------- */
+
+.faixa {
+  display: flex;
+  align-items: center;
+  /* a largura toda também numa coluna que alinha os filhos no começo */
+  align-self: stretch;
+  gap: 10px;
+  min-width: 0;
+  min-height: var(--sb-controle-compacto);
+  padding-left: 6px;
+  font-size: var(--sb-fs-apoio);
+  line-height: 1.4;
+  color: var(--sb-tinta);
+  animation: sb-entrada 0.3s var(--via-ease-out) both;
+}
+
+.ponto {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sb-navy);
+  animation: ditado-ponto 1.2s var(--via-ease) infinite;
+}
+
+@keyframes ditado-ponto {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.estado {
+  flex: none;
+  font-weight: var(--sb-peso-medio);
+  white-space: nowrap;
+}
+
+.tempo {
+  font-family: var(--sb-fonte-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.dica {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--sb-fs-meta);
+  color: var(--sb-tinta-2);
+}
+
+/* o Cancelar fica na ponta direita */
+.cancelar.cancelar {
+  flex: none;
+  margin-left: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icone,
+  .icone[aria-pressed="true"],
+  .faixa,
+  .ponto {
+    animation: none;
+    transition: none;
+  }
+}

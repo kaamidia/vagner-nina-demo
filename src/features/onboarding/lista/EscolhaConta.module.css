@@ -1,0 +1,193 @@
+/* A escolha do número da Zernio (EscolhaConta.tsx): a busca, os grupos por perfil, uma linha por
+   número e a confirmação "Já desliguei a outra". Só tokens; claro e escuro pelos --sb-* e --via-*. */
+.escolha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-3);
+  width: min(100%, 30rem);
+  margin-top: 10px;
+  text-align: left;
+}
+
+.nota {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sb-esp-2);
+  margin: 0;
+  font-size: var(--sb-fs-meta);
+  line-height: var(--sb-lh-ui);
+  color: var(--sb-tinta-2);
+}
+.nota svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--sb-tinta-3);
+}
+
+.grupos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-4);
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-2);
+}
+
+.perfil {
+  margin: 0;
+  font-size: var(--sb-fs-meta);
+  font-weight: var(--sb-peso-forte);
+  line-height: var(--sb-lh-ui);
+  letter-spacing: var(--sb-ls-rotulo);
+  color: var(--sb-tinta-2);
+  overflow-wrap: anywhere;
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-2);
+}
+
+/* a linha: o número e o estado na 1ª linha, o nome e a explicação embaixo */
+.linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'numero estado'
+    'nome nome'
+    'detalhe detalhe';
+  align-items: center;
+  gap: 2px var(--sb-esp-3);
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 14px;
+  border: 1px solid var(--sb-linha);
+  border-radius: var(--sb-r-item);
+  background: var(--sb-branco);
+  color: var(--sb-tinta);
+  font-family: var(--sb-fonte);
+  text-align: left;
+  transition:
+    background-color var(--via-dur-quick) var(--via-ease-out),
+    transform var(--via-dur-quick) var(--via-ease-out),
+    box-shadow var(--via-dur-quick) var(--via-ease-out);
+}
+.linha.linha:is(button) {
+  cursor: pointer;
+}
+.linha.linha:is(button):hover {
+  background: var(--via-navy-04);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px var(--via-shadow-ink-06);
+}
+.linha.linha:is(button):active {
+  background: var(--via-navy-06);
+  transform: scale(0.99);
+  box-shadow: none;
+}
+.linha.linha:is(button):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--via-focus-width) var(--via-focus-color);
+}
+.linha.linha[aria-expanded='true'] {
+  border-color: var(--sb-linha-forte);
+}
+/* a linha que não se escolhe: a mesma forma, sem ação, e a tinta de apoio */
+.linha[data-desabilitada] {
+  background: var(--sb-canvas);
+  color: var(--sb-tinta-2);
+}
+
+.numero {
+  grid-area: numero;
+  font-size: var(--sb-fs-corpo);
+  font-weight: var(--sb-peso-medio);
+  line-height: var(--sb-lh-ui);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nome {
+  grid-area: nome;
+  font-size: var(--sb-fs-meta);
+  line-height: var(--sb-lh-ui);
+  color: var(--sb-tinta-2);
+  overflow-wrap: anywhere;
+}
+.estado {
+  grid-area: estado;
+  justify-self: end;
+  text-align: right;
+}
+.detalhe {
+  grid-area: detalhe;
+  font-size: var(--sb-fs-meta);
+  line-height: var(--sb-lh-ui);
+  color: var(--sb-tinta-2);
+}
+
+.vazio {
+  margin: 0;
+  font-size: var(--sb-fs-meta);
+  color: var(--sb-tinta-2);
+}
+
+/* a confirmação do número que outra Nina recebe, logo abaixo da linha */
+.confirma {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-esp-3);
+  margin-top: var(--sb-esp-2);
+  padding: 14px;
+  border: 1px solid var(--sb-linha);
+  border-radius: var(--sb-r-item);
+  background: var(--sb-canvas);
+}
+.confirmaTexto {
+  margin: 0;
+  font-size: var(--sb-fs-meta);
+  line-height: var(--sb-lh-corpo);
+  color: var(--sb-tinta);
+}
+.confirmaAcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sb-esp-2);
+}
+
+.rodape {
+  display: flex;
+  justify-content: center;
+}
+
+/* no celular, o estado desce para baixo do número: os dois não cabem lado a lado */
+@media (max-width: 420px) {
+  .linha {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'numero'
+      'nome'
+      'estado'
+      'detalhe';
+  }
+  .estado {
+    justify-self: start;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linha,
+  .linha.linha:is(button):hover,
+  .linha.linha:is(button):active {
+    transform: none;
+    transition: none;
+  }
+}
