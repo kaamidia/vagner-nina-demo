@@ -24,6 +24,7 @@ import { Route as AppContatosRouteImport } from './routes/app/contatos'
 import { Route as AppContextoRouteImport } from './routes/app/contexto'
 import { Route as AppDashboardRouteImport } from './routes/app/dashboard'
 import { Route as AppEquipeRouteImport } from './routes/app/equipe'
+import { Route as AppFotosRouteImport } from './routes/app/fotos'
 import { Route as AppKanbanRouteImport } from './routes/app/kanban'
 import { Route as AppLigacoesRouteImport } from './routes/app/ligacoes'
 import { Route as ApiPublicCronMensageriaRouteImport } from './routes/api/public/cron/mensageria'
@@ -104,6 +105,11 @@ const AppEquipeRoute = AppEquipeRouteImport.update({
   path: '/equipe',
   getParentRoute: () => AppRoute,
 } as any)
+const AppFotosRoute = AppFotosRouteImport.update({
+  id: '/fotos',
+  path: '/fotos',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppKanbanRoute = AppKanbanRouteImport.update({
   id: '/kanban',
   path: '/kanban',
@@ -146,6 +152,7 @@ export interface FileRoutesByFullPath {
   '/app/contexto': typeof AppContextoRoute
   '/app/dashboard': typeof AppDashboardRoute
   '/app/equipe': typeof AppEquipeRoute
+  '/app/fotos': typeof AppFotosRoute
   '/app/kanban': typeof AppKanbanRoute
   '/app/ligacoes': typeof AppLigacoesRoute
   '/app/': typeof AppIndexRoute
@@ -166,6 +173,7 @@ export interface FileRoutesByTo {
   '/app/contexto': typeof AppContextoRoute
   '/app/dashboard': typeof AppDashboardRoute
   '/app/equipe': typeof AppEquipeRoute
+  '/app/fotos': typeof AppFotosRoute
   '/app/kanban': typeof AppKanbanRoute
   '/app/ligacoes': typeof AppLigacoesRoute
   '/app': typeof AppIndexRoute
@@ -189,6 +197,7 @@ export interface FileRoutesById {
   '/app/contexto': typeof AppContextoRoute
   '/app/dashboard': typeof AppDashboardRoute
   '/app/equipe': typeof AppEquipeRoute
+  '/app/fotos': typeof AppFotosRoute
   '/app/kanban': typeof AppKanbanRoute
   '/app/ligacoes': typeof AppLigacoesRoute
   '/app/': typeof AppIndexRoute
@@ -212,6 +221,7 @@ export interface FileRouteTypes {
     | '/app/contexto'
     | '/app/dashboard'
     | '/app/equipe'
+    | '/app/fotos'
     | '/app/kanban'
     | '/app/ligacoes'
     | '/app/'
@@ -232,6 +242,7 @@ export interface FileRouteTypes {
     | '/app/contexto'
     | '/app/dashboard'
     | '/app/equipe'
+    | '/app/fotos'
     | '/app/kanban'
     | '/app/ligacoes'
     | '/app'
@@ -254,6 +265,7 @@ export interface FileRouteTypes {
     | '/app/contexto'
     | '/app/dashboard'
     | '/app/equipe'
+    | '/app/fotos'
     | '/app/kanban'
     | '/app/ligacoes'
     | '/app/'
@@ -380,6 +392,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppEquipeRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/fotos': {
+      id: '/app/fotos'
+      path: '/fotos'
+      fullPath: '/app/fotos'
+      preLoaderRoute: typeof AppFotosRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/kanban': {
       id: '/app/kanban'
       path: '/kanban'
@@ -439,6 +458,7 @@ interface AppRouteChildren {
   AppContextoRoute: typeof AppContextoRoute
   AppDashboardRoute: typeof AppDashboardRoute
   AppEquipeRoute: typeof AppEquipeRoute
+  AppFotosRoute: typeof AppFotosRoute
   AppKanbanRoute: typeof AppKanbanRoute
   AppLigacoesRoute: typeof AppLigacoesRoute
   AppIndexRoute: typeof AppIndexRoute
@@ -451,6 +471,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppContextoRoute: AppContextoRoute,
   AppDashboardRoute: AppDashboardRoute,
   AppEquipeRoute: AppEquipeRoute,
+  AppFotosRoute: AppFotosRoute,
   AppKanbanRoute: AppKanbanRoute,
   AppLigacoesRoute: AppLigacoesRoute,
   AppIndexRoute: AppIndexRoute,

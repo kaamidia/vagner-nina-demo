@@ -20,6 +20,7 @@ const ARTIGO: Record<AreaId, string> = {
   dashboard: "o",
   equipe: "a",
   contexto: "o",
+  fotos: "as",
   configuracao: "a",
 };
 

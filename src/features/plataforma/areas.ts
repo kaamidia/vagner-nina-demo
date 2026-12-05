@@ -5,7 +5,7 @@
 
 import type { PapelMembro } from "./exemplo/tipos";
 
-export type AreaId = "chat" | "ligacoes" | "contatos" | "kanban" | "dashboard" | "equipe" | "contexto" | "configuracao";
+export type AreaId = "chat" | "ligacoes" | "contatos" | "kanban" | "dashboard" | "equipe" | "contexto" | "fotos" | "configuracao";
 
 export type GrupoArea = "atendimento" | "nina";
 
@@ -24,6 +24,7 @@ export interface Area {
     | "/app/dashboard"
     | "/app/equipe"
     | "/app/contexto"
+    | "/app/fotos"
     | "/app/configuracao";
   grupo: GrupoArea;
   /** `d` do ícone (traço de 24 px, como os do F). */
@@ -141,6 +142,21 @@ export const AREAS: readonly Area[] = [
     vazio: {
       titulo: "Nenhum item no Contexto ainda",
       texto: "O que você contar para a Nina aparece aqui, um assunto por cartão.",
+      forma: "cartao",
+    },
+  },
+  {
+    id: "fotos",
+    nome: "Fotos",
+    curto: "Fotos",
+    rota: "/app/fotos",
+    grupo: "nina",
+    // a imagem do lucide (Image)
+    icone: "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21",
+    descricao: "As fotos que a equipe guarda, com etiquetas, para mostrar aos leads.",
+    vazio: {
+      titulo: "Nenhuma foto ainda",
+      texto: "Suba fotos com uma categoria e uma legenda. Elas aparecem aqui, prontas para filtrar.",
       forma: "cartao",
     },
   },

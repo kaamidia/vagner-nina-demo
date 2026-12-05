@@ -176,6 +176,7 @@ describe("casca da plataforma: topo e menu", () => {
     ]);
     expect(within(suaNina).getAllByRole("link").map((a) => a.getAttribute("aria-label"))).toEqual([
       "Contexto",
+      "Fotos",
       "Configuração",
     ]);
     // a barra de etapas do onboarding não aparece aqui
@@ -490,7 +491,7 @@ describe("casca da plataforma: topo e menu", () => {
     // e o admin vê as 8 áreas no menu (o mesmo <nav> é o dock do celular, com o data-dock)
     const menu = screen.getByRole("navigation", { name: "Áreas da plataforma" });
     expect(menu).toHaveAttribute("data-dock");
-    expect(within(menu).getAllByRole("link")).toHaveLength(8);
+    expect(within(menu).getAllByRole("link")).toHaveLength(9);
     expect(within(menu).getByRole("link", { name: "Configuração" })).toBeInTheDocument();
   });
 
@@ -535,29 +536,29 @@ describe("casca da plataforma: topo e menu", () => {
 });
 
 describe("tour", () => {
-  it("aparece sozinho na 1ª visita depois do onboarding, passa pelas 10 paradas e termina no botão da Nina", async () => {
+  it("aparece sozinho na 1ª visita depois do onboarding, passa pelas 11 paradas e termina no botão da Nina", async () => {
     onboardingConcluido();
     const router = montar("/app/chat");
 
     const regiao = await screen.findByRole("region", { name: "Tour da Nina" });
     expect(window.sessionStorage.getItem(CHAVE_TOUR_VISTO)).toBe("1");
     await passar(1300);
-    expect(within(regiao).getByText("1 de 10")).toBeInTheDocument();
-    expect(within(regiao).getByText(/nestas oito áreas/)).toBeInTheDocument();
+    expect(within(regiao).getByText("1 de 11")).toBeInTheDocument();
+    expect(within(regiao).getByText(/nestas nove áreas/)).toBeInTheDocument();
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Próximo" }));
 
-    const rotulos = ["Chat", "Ligações", "Contatos", "Kanban", "Dashboard", "Equipe", "Contexto", "Configuração"];
+    const rotulos = ["Chat", "Ligações", "Contatos", "Kanban", "Dashboard", "Equipe", "Contexto", "Fotos", "Configuração"];
     for (const [i, rotulo] of rotulos.entries()) {
       fireEvent.click(screen.getByRole("button", { name: "Próximo" }));
       await passar(900);
-      expect(within(regiao).getByText(`${i + 2} de 10`)).toBeInTheDocument();
+      expect(within(regiao).getByText(`${i + 2} de 11`)).toBeInTheDocument();
       expect(within(regiao).getByText(rotulo, { selector: "p" })).toBeInTheDocument();
       expect(router.state.location.pathname).toBe(AREAS[i]!.rota);
     }
 
     fireEvent.click(screen.getByRole("button", { name: "Próximo" }));
     await passar(900);
-    expect(within(regiao).getByText("10 de 10")).toBeInTheDocument();
+    expect(within(regiao).getByText("11 de 11")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/app/chat");
 
     fireEvent.click(screen.getByRole("button", { name: "Começar a usar" }));
@@ -576,7 +577,7 @@ describe("tour", () => {
     await passar(1300);
     fireEvent.click(screen.getByRole("link", { name: "Dashboard" }));
     await passar(900);
-    expect(within(regiao).getByText("6 de 10")).toBeInTheDocument();
+    expect(within(regiao).getByText("6 de 11")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/app/dashboard");
   });
 
@@ -625,9 +626,9 @@ describe("tour: o Voltar", () => {
     }
   }
 
-  it("sem Voltar no '1 de 10'; o Pular tour fica no alto, e embaixo o Voltar vem antes do Próximo", async () => {
+  it("sem Voltar no '1 de 11'; o Pular tour fica no alto, e embaixo o Voltar vem antes do Próximo", async () => {
     const { regiao } = await abrirTour();
-    expect(within(regiao).getByText("1 de 10")).toBeInTheDocument();
+    expect(within(regiao).getByText("1 de 11")).toBeInTheDocument();
     expect(within(regiao).queryByRole("button", { name: "Voltar" })).not.toBeInTheDocument();
     expect(botoes(regiao)).toEqual(["Pular tour", "Próximo"]);
     // o Pular tour divide a linha com o rótulo da parada, acima do texto
@@ -639,29 +640,29 @@ describe("tour: o Voltar", () => {
     expect(botoes(regiao)).toEqual(["Pular tour", "Voltar", "Próximo"]);
   });
 
-  it("de '4 de 10' volta para '3 de 10': a rota volta para as Ligações e o foco fica no Voltar", async () => {
+  it("de '4 de 11' volta para '3 de 11': a rota volta para as Ligações e o foco fica no Voltar", async () => {
     const { router, regiao } = await abrirTour();
     await avancar(3);
-    expect(within(regiao).getByText("4 de 10")).toBeInTheDocument();
+    expect(within(regiao).getByText("4 de 11")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/app/contatos");
 
     fireEvent.click(voltar());
     await passar(900);
-    expect(within(regiao).getByText("3 de 10")).toBeInTheDocument();
+    expect(within(regiao).getByText("3 de 11")).toBeInTheDocument();
     expect(within(regiao).getByText("Ligações", { selector: "p" })).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/app/ligacoes");
     expect(document.activeElement).toBe(voltar());
   });
 
-  it("de '2 de 10' volta para '1 de 10': o Voltar some, a rota fica no Chat e o foco vai para o Próximo", async () => {
+  it("de '2 de 11' volta para '1 de 11': o Voltar some, a rota fica no Chat e o foco vai para o Próximo", async () => {
     const { router, regiao } = await abrirTour();
     await avancar(1);
-    expect(within(regiao).getByText("2 de 10")).toBeInTheDocument();
+    expect(within(regiao).getByText("2 de 11")).toBeInTheDocument();
 
     fireEvent.click(voltar());
     await passar(900);
-    expect(within(regiao).getByText("1 de 10")).toBeInTheDocument();
-    expect(within(regiao).getByText(/nestas oito áreas/)).toBeInTheDocument();
+    expect(within(regiao).getByText("1 de 11")).toBeInTheDocument();
+    expect(within(regiao).getByText(/nestas nove áreas/)).toBeInTheDocument();
     expect(within(regiao).queryByRole("button", { name: "Voltar" })).not.toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/app/chat");
     expect(document.activeElement).toBe(proximo());
@@ -669,8 +670,8 @@ describe("tour: o Voltar", () => {
 
   it("na última parada o Voltar fica (sem o Pular tour) e leva de volta à Configuração", async () => {
     const { router, regiao } = await abrirTour();
-    await avancar(9);
-    expect(within(regiao).getByText("10 de 10")).toBeInTheDocument();
+    await avancar(10);
+    expect(within(regiao).getByText("11 de 11")).toBeInTheDocument();
     expect(botoes(regiao)).toEqual(["Voltar", "Começar a usar"]);
 
     fireEvent.click(voltar());
@@ -678,7 +679,7 @@ describe("tour: o Voltar", () => {
     fireEvent.click(screen.getByRole("button", { name: "Começar a usar" }));
     await passar(900);
     expect(screen.getByRole("region", { name: "Tour da Nina" })).toBe(regiao);
-    expect(within(regiao).getByText("9 de 10")).toBeInTheDocument();
+    expect(within(regiao).getByText("10 de 11")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/app/configuracao");
     expect(document.activeElement).toBe(voltar());
   });
@@ -693,20 +694,20 @@ describe("tour: o Voltar", () => {
     fireEvent.click(proximo());
     fireEvent.click(screen.getByRole("link", { name: "Dashboard" }));
     await passar(900);
-    expect(within(regiao).getByText("3 de 10")).toBeInTheDocument();
+    expect(within(regiao).getByText("3 de 11")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/app/ligacoes");
 
     // o duplo clique no Próximo também anda uma parada só
     fireEvent.click(proximo());
     fireEvent.click(proximo());
     await passar(900);
-    expect(within(regiao).getByText("4 de 10")).toBeInTheDocument();
+    expect(within(regiao).getByText("4 de 11")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/app/contatos");
 
     // parado, o menu volta a levar à parada da área
     fireEvent.click(screen.getByRole("link", { name: "Dashboard" }));
     await passar(900);
-    expect(within(regiao).getByText("6 de 10")).toBeInTheDocument();
+    expect(within(regiao).getByText("6 de 11")).toBeInTheDocument();
   });
 
   it("com movimento reduzido, o Voltar anda na hora, com o mesmo foco; no voo o 2º clique não conta, depois do pouso conta", async () => {
@@ -720,29 +721,29 @@ describe("tour: o Voltar", () => {
       const router = montar("/app/chat");
       const regiao = await screen.findByRole("region", { name: "Tour da Nina" });
       await passar(200);
-      expect(within(regiao).getByText("1 de 10")).toBeInTheDocument();
+      expect(within(regiao).getByText("1 de 11")).toBeInTheDocument();
       await avancar(3, 200);
-      expect(within(regiao).getByText("4 de 10")).toBeInTheDocument();
+      expect(within(regiao).getByText("4 de 11")).toBeInTheDocument();
 
       // dois cliques de teclado no mesmo instante (detail 0): o voo de 60 ms segura o 2º
       fireEvent.click(voltar());
       fireEvent.click(voltar());
       await passar(200);
-      expect(within(regiao).getByText("3 de 10")).toBeInTheDocument();
+      expect(within(regiao).getByText("3 de 11")).toBeInTheDocument();
       expect(router.state.location.pathname).toBe("/app/ligacoes");
       expect(document.activeElement).toBe(voltar());
 
       // depois do pouso, todo clique conta, mesmo o 2º de um duplo clique (detail 2)
       fireEvent.click(voltar(), { detail: 1 });
       await passar(200);
-      expect(within(regiao).getByText("2 de 10")).toBeInTheDocument();
+      expect(within(regiao).getByText("2 de 11")).toBeInTheDocument();
       fireEvent.click(voltar(), { detail: 2 });
       await passar(200);
-      expect(within(regiao).getByText("1 de 10")).toBeInTheDocument();
+      expect(within(regiao).getByText("1 de 11")).toBeInTheDocument();
       expect(document.activeElement).toBe(proximo());
       fireEvent.click(proximo(), { detail: 2 });
       await passar(200);
-      expect(within(regiao).getByText("2 de 10")).toBeInTheDocument();
+      expect(within(regiao).getByText("2 de 11")).toBeInTheDocument();
       expect(router.state.location.pathname).toBe("/app/chat");
     } finally {
       window.matchMedia = original;
@@ -917,6 +918,7 @@ describe("o atendente, sem a Configuração (decisão de 30/10)", () => {
       "Dashboard",
       "Equipe",
       "Contexto",
+      "Fotos",
     ]);
     fireEvent.click(screen.getByRole("button", { name: "virar admin" }));
     expect(within(menu).getByRole("link", { name: "Configuração" })).toBeInTheDocument();
@@ -942,13 +944,13 @@ describe("o atendente, sem a Configuração (decisão de 30/10)", () => {
     expect(within(log).queryByRole("button", { name: "Abrir a Configuração" })).toBeNull();
   });
 
-  it("na casca, o tour do atendente começa em '1 de 9' e conta sete áreas", async () => {
+  it("na casca, o tour do atendente começa em '1 de 10' e conta oito áreas", async () => {
     await comoAtendente();
     fireEvent.click(screen.getAllByRole("button", { name: "Ver o tour de novo" })[0]!);
     await passar(1300);
     const regiao = screen.getByRole("region", { name: "Tour da Nina" });
-    expect(within(regiao).getByText("1 de 9")).toBeInTheDocument();
-    expect(within(regiao).getByText(/nestas sete áreas/)).toBeInTheDocument();
+    expect(within(regiao).getByText("1 de 10")).toBeInTheDocument();
+    expect(within(regiao).getByText(/nestas oito áreas/)).toBeInTheDocument();
   });
 
   it("na casca, o Voltar do atendente sai do 'Pronto' (no Chat) para o Contexto, sem passar pela Configuração", async () => {
@@ -956,18 +958,18 @@ describe("o atendente, sem a Configuração (decisão de 30/10)", () => {
     fireEvent.click(screen.getAllByRole("button", { name: "Ver o tour de novo" })[0]!);
     await passar(1300);
     const regiao = screen.getByRole("region", { name: "Tour da Nina" });
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 9; i++) {
       fireEvent.click(screen.getByRole("button", { name: "Próximo" }));
       await passar(900);
     }
-    expect(within(regiao).getByText("9 de 9")).toBeInTheDocument();
+    expect(within(regiao).getByText("10 de 10")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/app/chat");
 
     fireEvent.click(screen.getByRole("button", { name: "Voltar" }));
     await passar(900);
-    expect(within(regiao).getByText("8 de 9")).toBeInTheDocument();
-    expect(within(regiao).getByText("Contexto", { selector: "p" })).toBeInTheDocument();
-    expect(router.state.location.pathname).toBe("/app/contexto");
+    expect(within(regiao).getByText("9 de 10")).toBeInTheDocument();
+    expect(within(regiao).getByText("Fotos", { selector: "p" })).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe("/app/fotos");
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Voltar" }));
   });
 
@@ -976,24 +978,24 @@ describe("o atendente, sem a Configuração (decisão de 30/10)", () => {
     const router = montar("/app/chat", COM_PAPEL);
     const regiao = await screen.findByRole("region", { name: "Tour da Nina" });
     await passar(1300);
-    // o admin para na Configuração (9 de 10)
-    for (let i = 0; i < 8; i++) {
+    // o admin para na Configuração (10 de 11)
+    for (let i = 0; i < 9; i++) {
       fireEvent.click(screen.getByRole("button", { name: "Próximo" }));
       await passar(900);
     }
-    expect(within(regiao).getByText("9 de 10")).toBeInTheDocument();
+    expect(within(regiao).getByText("10 de 11")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/app/configuracao");
 
     // virando atendente, a parada fica presa ao fim da lista dele (Pronto) e a rota volta ao Chat
     fireEvent.click(screen.getByRole("button", { name: "virar atendente" }));
     await passar(100);
-    expect(within(regiao).getByText("9 de 9")).toBeInTheDocument();
+    expect(within(regiao).getByText("10 de 10")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/app/chat");
 
     // de volta a admin, a parada 9 é a Configuração de novo, e a rota vai junto
     fireEvent.click(screen.getByRole("button", { name: "virar admin" }));
     await passar(100);
-    expect(within(regiao).getByText("9 de 10")).toBeInTheDocument();
+    expect(within(regiao).getByText("10 de 11")).toBeInTheDocument();
     expect(within(regiao).getByText("Configuração", { selector: "p" })).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/app/configuracao");
   });
@@ -1047,6 +1049,7 @@ describe("o atendente, sem a Configuração (decisão de 30/10)", () => {
       "Dashboard",
       "Equipe",
       "Contexto",
+      "Fotos",
     ]);
     expect(areasDoPapel("admin")).toBe(AREAS);
     expect(areaVisivelPara("configuracao", "atendente")).toBe(false);
@@ -1065,10 +1068,10 @@ describe("o atendente, sem a Configuração (decisão de 30/10)", () => {
     expect(atalhosDoPapel("admin").map((a) => a.pergunta)).toContain("Pause o atendimento até amanhã");
   });
 
-  it("o tour do atendente tem 9 paradas, conta sete áreas e pula a Configuração", () => {
+  it("o tour do atendente tem 10 paradas, conta oito áreas e pula a Configuração", () => {
     const paradas = paradasDoTour("atendente");
-    expect(paradas).toHaveLength(9);
-    expect(paradas[0]!.texto).toMatch(/nestas sete áreas/);
+    expect(paradas).toHaveLength(10);
+    expect(paradas[0]!.texto).toMatch(/nestas oito áreas/);
     expect(paradas.map((p) => p.rotulo)).toEqual([
       "O menu",
       "Chat",
@@ -1078,12 +1081,13 @@ describe("o atendente, sem a Configuração (decisão de 30/10)", () => {
       "Dashboard",
       "Equipe",
       "Contexto",
+      "Fotos",
       "Pronto",
     ]);
     // cada parada de área abre a rota dela, na ordem do menu; o fim volta ao Chat
-    expect(paradas.slice(1, 8).map((p) => p.area)).toEqual(AREAS.slice(0, 7).map((a) => a.id));
-    expect(paradas[8]!.vista).toBe("chat");
-    expect(paradasDoTour("admin")).toHaveLength(10);
+    expect(paradas.slice(1, 9).map((p) => p.area)).toEqual(AREAS.slice(0, 8).map((a) => a.id));
+    expect(paradas[9]!.vista).toBe("chat");
+    expect(paradasDoTour("admin")).toHaveLength(11);
   });
 
   it("na parada da Equipe, só o admin ouve que convida a equipe", () => {
@@ -1106,16 +1110,17 @@ describe("o atendente, sem a Configuração (decisão de 30/10)", () => {
       "dashboard",
       "equipe",
       "contexto",
+      "fotos",
       "chat",
     ]);
-    for (let i = 1; i <= 7; i++) {
+    for (let i = 1; i <= 8; i++) {
       expect(posGuia(i, "ativo", false, atendente)).toEqual(posGuia(i, "ativo", false));
       expect(molduraDe(i, atendente)).toEqual(molduraDe(i));
     }
     // o fim fica no meio da área, como no tour do admin
-    expect(posGuia(8, "ativo", false, atendente)).toEqual(posGuia(9, "ativo", false));
-    expect(molduraDe(0)).toMatchObject({ height: "448px" });
-    expect(molduraDe(0, atendente)).toMatchObject({ height: "406px" });
+    expect(posGuia(9, "ativo", false, atendente)).toEqual(posGuia(10, "ativo", false));
+    expect(molduraDe(0)).toMatchObject({ height: "490px" });
+    expect(molduraDe(0, atendente)).toMatchObject({ height: "448px" });
   });
 
   it("na rota da Configuração, o atendente vê só o aviso, e 'Ir para o Chat' leva ao Chat com o foco no título", async () => {

@@ -117,6 +117,7 @@ describe("Layout da plataforma (esqueleto)", () => {
       "Dashboard",
       "Equipe",
       "Contexto",
+      "Fotos",
       "Configuração",
     ]);
     expect(links.map((a) => a.getAttribute("href"))).toEqual([
@@ -127,6 +128,7 @@ describe("Layout da plataforma (esqueleto)", () => {
       "/app/dashboard",
       "/app/equipe",
       "/app/contexto",
+      "/app/fotos",
       "/app/configuracao",
     ]);
     expect(await screen.findByRole("heading", { level: 1, name: "Kanban" })).toBeInTheDocument();

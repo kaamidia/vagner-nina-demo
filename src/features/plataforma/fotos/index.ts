@@ -1,0 +1,1 @@
+export { TelaFotos } from "./TelaFotos";

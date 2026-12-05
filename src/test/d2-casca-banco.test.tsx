@@ -247,19 +247,19 @@ describe("casca ligada ao banco", () => {
     montar(p);
     await screen.findByRole("heading", { level: 1, name: "Chat" });
     const menu = screen.getByRole("navigation", { name: "Áreas da plataforma" });
-    expect(within(menu).getAllByRole("link")).toHaveLength(7);
+    expect(within(menu).getAllByRole("link")).toHaveLength(8);
     expect(within(menu).queryByRole("link", { name: "Configuração" })).toBeNull();
     expect(within(menu).getByRole("link", { name: "Ligações" })).toBeInTheDocument();
     expect(await screen.findByText("Atendente · Casa Verde Solar")).toBeInTheDocument();
     expect(screen.getAllByText("Bruno Reis").length).toBeGreaterThan(0);
   });
 
-  it("o admin vê as 8 áreas", async () => {
+  it("o admin vê as 9 áreas", async () => {
     const p = preparar();
     montar(p);
     await screen.findByRole("heading", { level: 1, name: "Chat" });
     const menu = screen.getByRole("navigation", { name: "Áreas da plataforma" });
-    expect(within(menu).getAllByRole("link")).toHaveLength(8);
+    expect(within(menu).getAllByRole("link")).toHaveLength(9);
   });
 
   it("o contador do Chat vem de useAguardando e o rodapé, da conexão ativa", async () => {

@@ -853,6 +853,54 @@ export type Database = {
           },
         ]
       }
+      fotos: {
+        Row: {
+          atualizado_em: string
+          categoria: string
+          criado_em: string
+          criado_por: string | null
+          detalhe: string | null
+          id: string
+          legenda: string | null
+          mime: string
+          pausada: boolean
+          tamanho: number
+        }
+        ComputedFields: never
+        Insert: {
+          atualizado_em?: string
+          categoria: string
+          criado_em?: string
+          criado_por?: string | null
+          detalhe?: string | null
+          id: string
+          legenda?: string | null
+          mime: string
+          pausada?: boolean
+          tamanho: number
+        }
+        Update: {
+          atualizado_em?: string
+          categoria?: string
+          criado_em?: string
+          criado_por?: string | null
+          detalhe?: string | null
+          id?: string
+          legenda?: string | null
+          mime?: string
+          pausada?: boolean
+          tamanho?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fotos_criado_por_fkey"
+            columns: ["criado_por"]
+            isOneToOne: false
+            referencedRelation: "membros"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ia_chamadas: {
         Row: {
           caracteres: number | null
